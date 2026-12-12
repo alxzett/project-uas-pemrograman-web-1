@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;padding:24px;font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+  font-size:15px;line-height:1.6;color:#1e293b;background:#fff}
+img{max-width:100%;height:auto}
+a{color:#2563eb}
+a:hover{color:#1d4ed8}
+h1,h2,h3{line-height:1.25}
+.daftar-produk{max-width:860px;margin:0 auto}.produk{background:#fff;border-color:#e2e8f0!important}.produk button{background:#2563eb;color:#fff;border:0;border-radius:6px}
+.daftar-produk {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: auto 1fr auto;
+    gap: 20px;
+}
+
+.produk {
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    gap: 10px;
+    padding: 16px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+}
+
+.produk h3,
+.produk p {
+    margin: 0;
+}
+
+.produk button {
+    padding: 10px;
+    cursor: pointer;
+}</style>
+
+</head>
+<body class="demo"><div class="daftar-produk">
+  <article class="produk">
+    <h3>Kaos Polos</h3>
+    <p>Kaos nyaman untuk penggunaan sehari-hari.</p>
+    <button type="button">Lihat Detail</button>
+  </article>
+  <article class="produk">
+    <h3>Tas Ransel Kuliah</h3>
+    <p>Tas dengan banyak kompartemen untuk membawa laptop, buku, dan perlengkapan kuliah.</p>
+    <button type="button">Lihat Detail</button>
+  </article>
+  <article class="produk">
+    <h3>Botol</h3>
+    <p>Botol minum praktis.</p>
+    <button type="button">Lihat Detail</button>
+  </article>
+</div></body>
+</html>

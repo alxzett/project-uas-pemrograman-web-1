@@ -1,0 +1,30 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;padding:24px;font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+  font-size:15px;line-height:1.6;color:#1e293b;background:#fff}
+img{max-width:100%;height:auto}
+a{color:#2563eb}
+a:hover{color:#1d4ed8}
+h1,h2,h3{line-height:1.25}
+
+body{background:#f1f5f9;display:flex;align-items:center;justify-content:center;min-height:100vh;padding:20px}
+#root{width:min(460px,100%)}
+#root article{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:24px;box-shadow:0 16px 40px -30px rgba(15,23,42,.5)}
+#root h2{margin:0 0 8px;font-size:20px;color:#1e293b}
+#root p{margin:0;color:#64748b}
+</style>
+<script src="../../assets/vendor/react.production.min.js"></script>
+<script src="../../assets/vendor/react-dom.production.min.js"></script>
+</head><body><div id="root"></div><script>
+function KartuProduk(){
+  return React.createElement('article', null,
+    React.createElement('h2', null, 'Produk Unggulan'),
+    React.createElement('p', null, 'Produk dengan desain modern.')
+  );
+}
+const root=ReactDOM.createRoot(document.getElementById('root'));
+root.render(React.createElement(KartuProduk));
+</script></body></html>

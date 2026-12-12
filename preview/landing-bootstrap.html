@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajar Web Programming</title>
+
+    <!-- Bootstrap 5 -->
+    <link
+        href="../assets/vendor/bootstrap.min.css"
+        rel="stylesheet">
+
+    <!-- CSS tambahan -->
+<style>
+/* Pengaturan dasar halaman */
+body {
+    font-family: Arial, sans-serif;
+    color: #212529;
+}
+
+/* Bagian pembuka */
+#beranda {
+    padding-top: 80px !important;
+    padding-bottom: 80px !important;
+}
+
+/* Tampilan kartu materi */
+.card {
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Efek saat kursor diarahkan ke kartu */
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+/* Judul kartu */
+.card-title {
+    color: #0d6efd;
+    font-weight: bold;
+}
+
+/* Tampilan tombol */
+.btn {
+    border-radius: 8px;
+}
+
+/* Bagian footer */
+footer {
+    margin-top: 0;
+}
+</style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">WebLearn</a>
+
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link active" href="#beranda">Beranda</a>
+                <a class="nav-link" href="#materi">Materi</a>
+                <a class="nav-link" href="#tentang">Tentang</a>
+            </div>
+        </div>
+    </nav>
+
+    <header id="beranda" class="bg-light py-5 text-center">
+        <div class="container">
+            <h1 class="display-5 fw-bold">
+                Belajar Web Programming
+            </h1>
+            <p class="lead">
+                Mulai belajar HTML, CSS, dan JavaScript dari dasar.
+            </p>
+            <a href="#materi" class="btn btn-primary">
+                Lihat Materi
+            </a>
+        </div>
+    </header>
+
+    <main>
+        <section id="materi" class="container py-5">
+            <h2 class="text-center mb-4">Materi Pembelajaran</h2>
+
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h3 class="card-title">HTML</h3>
+                            <p class="card-text">
+                                Mempelajari struktur dasar halaman web.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h3 class="card-title">CSS</h3>
+                            <p class="card-text">
+                                Mengatur warna, layout, dan tampilan website.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h3 class="card-title">JavaScript</h3>
+                            <p class="card-text">
+                                Menambahkan interaksi pada halaman web.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="tentang" class="bg-light py-4">
+            <div class="container text-center">
+                <h2>Tentang WebLearn</h2>
+                <p>
+                    WebLearn merupakan contoh halaman pembelajaran
+                    pemrograman web menggunakan Bootstrap 5.
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-primary text-white text-center py-3">
+        <p class="mb-0">&copy; 2026 WebLearn</p>
+    </footer>
+
+</body>
+</html>

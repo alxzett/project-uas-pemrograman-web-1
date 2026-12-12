@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galeri Foto</title>
+</head>
+<body>
+    <main class="container">
+        <h1>Galeri Foto</h1>
+        <p>Klik gambar untuk melihat ukuran lebih besar.</p>
+
+        <section class="galeri" aria-label="Kumpulan foto">
+            <button class="item-foto" data-judul="Foto Pertama">
+                <img src="../assets/img/preview/foto1.webp" alt="Foto pertama">
+            </button>
+
+            <button class="item-foto" data-judul="Foto Kedua">
+                <img src="../assets/img/preview/foto2.webp" alt="Foto kedua">
+            </button>
+
+            <button class="item-foto" data-judul="Foto Ketiga">
+                <img src="../assets/img/preview/foto3.webp" alt="Foto ketiga">
+            </button>
+        </section>
+    </main>
+
+    <div
+        id="modal"
+        class="modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="judul-modal"
+        hidden
+    >
+        <div class="modal-konten">
+            <button id="tutup" class="tombol-tutup" aria-label="Tutup modal">
+                &times;
+            </button>
+
+            <img id="gambar-besar" src="" alt="">
+            <p id="judul-modal"></p>
+        </div>
+    </div>
+</body>
+</html>

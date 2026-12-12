@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;padding:24px;font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+  font-size:15px;line-height:1.6;color:#1e293b;background:#fff}
+img{max-width:100%;height:auto}
+a{color:#2563eb}
+a:hover{color:#1d4ed8}
+h1,h2,h3{line-height:1.25}
+h1{font-size:28px}.aktif{color:#2563eb;text-decoration:underline;text-underline-offset:4px}</style>
+
+</head>
+<body class="demo"><h1>Judul Awal</h1>
+<p>Paragraf contoh pada halaman.</p>
+<p><a href="#">Tautan Awal</a></p>
+<script>
+(function(){
+const judul = document.querySelector("h1");
+
+judul.textContent = "Belajar DOM";
+judul.classList.add("aktif");
+})();
+
+(function(){
+const tautan = document.querySelector("a");
+
+tautan.setAttribute("href", "https://developer.mozilla.org/");
+})();
+</script>
+</body>
+</html>

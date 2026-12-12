@@ -1,0 +1,71 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><style>
+body{background:#0b1220;margin:0;padding:18px;min-height:100vh;display:flex}
+.term{width:100%;background:#0f172a;border:1px solid #1e293b;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;
+  font-family:"Cascadia Code",Consolas,monospace;box-shadow:0 24px 60px -34px rgba(0,0,0,.8)}
+.term-bar{display:flex;align-items:center;gap:8px;padding:11px 14px;background:#111c31;border-bottom:1px solid #1e293b;flex:none}
+.term-bar .d{width:9px;height:9px;border-radius:50%;background:#334155}
+.term-bar .d:nth-child(1){background:#f87171}.term-bar .d:nth-child(2){background:#fbbf24}.term-bar .d:nth-child(3){background:#34d399}
+.term-bar span{margin-left:6px;font-size:11.5px;color:#94a3b8;letter-spacing:.05em}
+.out{padding:16px 18px 22px;font-size:13px;line-height:1.85;color:#cbd5e1;overflow:auto;flex:1;white-space:pre-wrap;overflow-wrap:anywhere}
+.out .ln{display:block}
+.out .ln::before{content:"›";color:#38bdf8;margin-right:9px;font-weight:700}
+.out .warn{color:#fbbf24}.out .warn::before{color:#fbbf24}
+.out .err{color:#fca5a5}.out .err::before{color:#f87171}
+.out .empty{color:#64748b;font-style:italic}
+.out .empty::before{content:"—";color:#475569}
+</style></head><body><div class="term">
+  <div class="term-bar"><span class="d"></span><span class="d"></span><span class="d"></span><span>Console</span></div>
+  <pre class="out" id="out"></pre>
+</div><script>
+const out=document.getElementById('out');
+const esc=(s)=>String(s);
+function fmt(v){
+  if (typeof v==='string') return v;
+  if (v===undefined) return 'undefined';
+  if (v===null) return 'null';
+  if (typeof v==='number'||typeof v==='boolean'||typeof v==='bigint') return String(v);
+  if (typeof v==='function') return '[Function '+(v.name||'anonymous')+']';
+  if (Array.isArray(v)) return '['+v.map(x=>typeof x==='string'?JSON.stringify(x):fmt(x)).join(', ')+']';
+  if (typeof v==='object') { try { return JSON.stringify(v,null,2); } catch(e) { return String(v); } }
+  return String(v);
+}
+function write(kind,args){
+  const ph=out.querySelector('.empty'); if(ph) ph.remove();
+  const line=document.createElement('span');
+  line.className='ln'+(kind==='warn'?' warn':kind==='error'||kind==='err'?' err':'');
+  line.textContent=args.map(fmt).join(' ');
+  out.appendChild(line);
+}
+['log','info'].forEach(k=>{ const orig=console[k].bind(console); console[k]=(...a)=>{ write(k,a); orig(...a); }; });
+console.warn=(...a)=>{ write('warn',a); };
+console.error=(...a)=>{ write('err',a); };
+window.addEventListener('error',e=>write('err',[e.message]));
+try {
+(function(){
+  try {
+  let nama = "Andi";
+  let umur = 20;
+  const programStudi = "Informatika";
+
+  umur = 21;
+
+  console.log(nama);
+  console.log(umur);
+  console.log(programStudi);
+  } catch (e) { write('err', [e.name + ': ' + e.message]); }
+})();
+(function(){
+  try {
+  const nilai1 = 80;
+  const nilai2 = 75;
+
+  const rataRata = (nilai1 + nilai2) / 2;
+  const lulus = rataRata >= 70;
+
+  console.log("Rata-rata:", rataRata);
+  console.log("Status lulus:", lulus);
+  } catch (e) { write('err', [e.name + ': ' + e.message]); }
+})();
+} catch(e) { write('err',[e.name+': '+e.message]); }
+setTimeout(()=>{ if(!out.children.length) { out.innerHTML='<span class="ln empty">Tidak ada keluaran.</span>'; } }, 500);
+</script></body></html>

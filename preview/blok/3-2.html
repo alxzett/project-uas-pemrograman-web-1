@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;padding:24px;font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+  font-size:15px;line-height:1.6;color:#1e293b;background:#fff}
+img{max-width:100%;height:auto}
+a{color:#2563eb}
+a:hover{color:#1d4ed8}
+h1,h2,h3{line-height:1.25}
+
+.tombol {
+    background-color: #2457a7;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 6px;
+    transition: background-color 0.3s ease;
+}
+
+.tombol:hover {
+    background-color: #16366f;
+}
+
+@keyframes muncul {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.konten {
+    animation: muncul 0.6s ease-out;
+}</style>
+
+</head>
+<body class="demo demo-3-2"><button class="tombol">Arahkan Kursor</button><div class="konten">Konten ini muncul dengan animasi.</div></body>
+</html>

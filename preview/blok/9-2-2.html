@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fetch API</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+    margin: 0;
+    padding: 24px;
+}
+
+.kartu {
+    max-width: 600px;
+    margin: auto;
+    padding: 24px;
+    background: white;
+    border-radius: 12px;
+}
+
+button {
+    padding: 10px 16px;
+    cursor: pointer;
+}
+
+#hasil {
+    margin-top: 20px;
+}
+</style>
+</head>
+<body>
+    <main class="kartu">
+        <h1>Informasi Pengguna</h1>
+        <button id="tombolMuat">Muat Data</button>
+        <p id="status" role="status" aria-live="polite">
+            Tekan tombol untuk mengambil data.
+        </p>
+        <section id="hasil"></section>
+    </main>
+<script>
+const tombol = document.getElementById("tombolMuat");
+const status = document.getElementById("status");
+const hasil = document.getElementById("hasil");
+
+tombol.addEventListener("click", async () => {
+    status.textContent = "Sedang mengambil data...";
+    hasil.replaceChildren();
+    tombol.disabled = true;
+
+    try {
+        const respons = await fetch(
+            "https://jsonplaceholder.typicode.com/users/1"
+        );
+
+        if (!respons.ok) {
+            throw new Error("Permintaan gagal.");
+        }
+
+        const pengguna = await respons.json();
+
+        const nama = document.createElement("h2");
+        nama.textContent = pengguna.name;
+
+        const email = document.createElement("p");
+        email.textContent = `Email: ${pengguna.email}`;
+
+        const kota = document.createElement("p");
+        kota.textContent = `Kota: ${pengguna.address.city}`;
+
+        hasil.append(nama, email, kota);
+        status.textContent = "Data berhasil dimuat.";
+    } catch (kesalahan) {
+        status.textContent =
+            "Data gagal dimuat. Periksa koneksi internet Anda.";
+        console.error(kesalahan);
+    } finally {
+        tombol.disabled = false;
+    }
+});
+</script>
+</body>
+</html>

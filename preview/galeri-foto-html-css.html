@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galeri Foto</title>
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 24px;
+    font-family: Arial, sans-serif;
+    background: #f8fafc;
+    color: #1e293b;
+}
+
+.container {
+    max-width: 1000px;
+    margin: auto;
+}
+
+h1 {
+    color: #1d4ed8;
+}
+
+.galeri {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 24px;
+}
+
+.item-foto {
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+}
+
+.item-foto img {
+    display: block;
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 10px;
+    transition: transform 0.2s ease;
+}
+
+.item-foto:hover img {
+    transform: scale(1.03);
+}
+
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: #000000d9;
+}
+
+.modal[hidden] {
+    display: none;
+}
+
+.modal-konten {
+    position: relative;
+    width: min(700px, 100%);
+    text-align: center;
+    color: white;
+}
+
+.modal-konten img {
+    display: block;
+    max-width: 100%;
+    max-height: 75vh;
+    margin: auto;
+    border-radius: 8px;
+}
+
+#judul-modal {
+    margin-top: 12px;
+}
+
+.tombol-tutup {
+    position: absolute;
+    top: -38px;
+    right: 0;
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 50%;
+    background: white;
+    color: #111827;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+@media (max-width: 650px) {
+    .galeri {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .item-foto img {
+        height: 160px;
+    }
+}
+
+@media (max-width: 400px) {
+    .galeri {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+<body>
+    <main class="container">
+        <h1>Galeri Foto</h1>
+        <p>Klik gambar untuk melihat ukuran lebih besar.</p>
+
+        <section class="galeri" aria-label="Kumpulan foto">
+            <button class="item-foto" data-judul="Foto Pertama">
+                <img src="../assets/img/preview/foto1.webp" alt="Foto pertama">
+            </button>
+
+            <button class="item-foto" data-judul="Foto Kedua">
+                <img src="../assets/img/preview/foto2.webp" alt="Foto kedua">
+            </button>
+
+            <button class="item-foto" data-judul="Foto Ketiga">
+                <img src="../assets/img/preview/foto3.webp" alt="Foto ketiga">
+            </button>
+        </section>
+    </main>
+
+    <div
+        id="modal"
+        class="modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="judul-modal"
+        hidden
+    >
+        <div class="modal-konten">
+            <button id="tutup" class="tombol-tutup" aria-label="Tutup modal">
+                &times;
+            </button>
+
+            <img id="gambar-besar" src="" alt="">
+            <p id="judul-modal"></p>
+        </div>
+    </div>
+</body>
+</html>

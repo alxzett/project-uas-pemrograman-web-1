@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Registrasi</title>
+</head>
+<body>
+    <main class="form-container">
+        <h1>Registrasi Pengguna</h1>
+        <p>Isi formulir berikut dengan benar.</p>
+
+        <form id="form-registrasi">
+            <label for="nama">Nama lengkap</label>
+            <input type="text" id="nama" required minlength="3">
+
+            <label for="email">Alamat email</label>
+            <input type="email" id="email" required>
+
+            <label for="password">Kata sandi</label>
+            <input
+                type="password"
+                id="password"
+                required
+                minlength="8"
+            >
+
+            <label for="konfirmasi">Konfirmasi kata sandi</label>
+            <input
+                type="password"
+                id="konfirmasi"
+                required
+                minlength="8"
+            >
+
+            <button type="submit">Daftar</button>
+            <p id="pesan" role="status" aria-live="polite"></p>
+        </form>
+    </main>
+</body>
+</html>

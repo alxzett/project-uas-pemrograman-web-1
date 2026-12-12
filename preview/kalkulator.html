@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator Interaktif</title>
+<style>
+/* Pengaturan dasar halaman */
+body {
+    font-family: Arial, sans-serif;
+    max-width: 420px;
+    margin: 40px auto;
+    padding: 20px;
+    background: #f4f6f8;
+    color: #1f2937;
+}
+
+/* Kotak kalkulator */
+.kalkulator {
+    padding: 24px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #00000018;
+}
+
+/* Judul */
+h2 {
+    text-align: center;
+    margin-top: 0;
+}
+
+/* Label input */
+label {
+    display: block;
+    margin-top: 14px;
+    font-weight: bold;
+}
+
+/* Input dan pilihan operator */
+input,
+select,
+button {
+    box-sizing: border-box;
+    width: 100%;
+    margin-top: 8px;
+    padding: 10px;
+    font-size: 16px;
+    border-radius: 6px;
+}
+
+input,
+select {
+    border: 1px solid #cbd5e1;
+}
+
+/* Tombol hitung */
+button {
+    margin-top: 18px;
+    border: none;
+    color: white;
+    background: #2563eb;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+/* Area hasil */
+#hasil {
+    margin-top: 18px;
+    padding: 12px;
+    background: #f1f5f9;
+    border-radius: 6px;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+</style>
+</head>
+<body>
+    <main class="kalkulator">
+        <h2>Kalkulator Sederhana</h2>
+
+        <label for="angka1">Angka pertama</label>
+        <input type="number" id="angka1" placeholder="Masukkan angka pertama">
+
+        <label for="operator">Pilih operator</label>
+        <select id="operator">
+            <option value="+">Penjumlahan (+)</option>
+            <option value="-">Pengurangan (-)</option>
+            <option value="*">Perkalian (*)</option>
+            <option value="/">Pembagian (/)</option>
+        </select>
+
+        <label for="angka2">Angka kedua</label>
+        <input type="number" id="angka2" placeholder="Masukkan angka kedua">
+
+        <button id="tombolHitung" type="button">Hitung</button>
+
+        <p id="hasil" role="status" aria-live="polite">
+            Hasil akan ditampilkan di sini.
+        </p>
+    </main>
+<script>
+const angka1 = document.getElementById("angka1");
+const angka2 = document.getElementById("angka2");
+const operator = document.getElementById("operator");
+const tombolHitung = document.getElementById("tombolHitung");
+const hasil = document.getElementById("hasil");
+
+tombolHitung.addEventListener("click", function () {
+    // Memeriksa apakah kedua input telah diisi
+    if (angka1.value.trim() === "" || angka2.value.trim() === "") {
+        hasil.textContent = "Masukkan kedua angka terlebih dahulu.";
+        return;
+    }
+
+    const a = Number(angka1.value);
+    const b = Number(angka2.value);
+    const operasi = operator.value;
+    let nilai;
+
+    // Menentukan operasi matematika
+    if (operasi === "+") {
+        nilai = a + b;
+    } else if (operasi === "-") {
+        nilai = a - b;
+    } else if (operasi === "*") {
+        nilai = a * b;
+    } else if (operasi === "/") {
+        if (b === 0) {
+            hasil.textContent =
+                "Pembagian dengan nol tidak diperbolehkan.";
+            return;
+        }
+
+        nilai = a / b;
+    }
+
+    // Menampilkan hasil perhitungan
+    hasil.textContent = "Hasil: " + nilai;
+});
+</script>
+</body>
+</html>

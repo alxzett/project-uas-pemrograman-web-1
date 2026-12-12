@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Components</title>
+</head>
+<body>
+    <kartu-info
+        judul="Belajar Web Programming"
+        deskripsi="Mengenal komponen HTML yang dapat digunakan kembali.">
+    </kartu-info>
+<script>
+class KartuInfo extends HTMLElement {
+    connectedCallback() {
+        const judul = this.getAttribute("judul") || "Informasi";
+        const deskripsi = this.getAttribute("deskripsi") || "";
+
+        const shadow = this.attachShadow({ mode: "open" });
+
+        shadow.innerHTML = `
+            <style>
+                article {
+                    font-family: Arial, sans-serif;
+                    padding: 16px;
+                    border: 1px solid #ddd;
+                    border-radius: 10px;
+                    max-width: 400px;
+                }
+
+                h2 {
+                    margin-top: 0;
+                }
+            </style>
+
+            <article>
+                <h2></h2>
+                <p></p>
+            </article>
+        `;
+
+        shadow.querySelector("h2").textContent = judul;
+        shadow.querySelector("p").textContent = deskripsi;
+    }
+}
+
+customElements.define("kartu-info", KartuInfo);
+</script>
+</body>
+</html>

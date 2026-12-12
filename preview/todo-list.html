@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do List</title>
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 24px;
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+.container {
+    max-width: 600px;
+    margin: 40px auto;
+    padding: 28px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px #00000012;
+}
+
+h1 {
+    margin-bottom: 8px;
+    color: #2563eb;
+}
+
+.deskripsi {
+    color: #64748b;
+}
+
+label {
+    display: block;
+    margin-top: 24px;
+    margin-bottom: 8px;
+}
+
+.form-input {
+    display: flex;
+    gap: 8px;
+}
+
+input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+}
+
+button {
+    padding: 12px 16px;
+    border: none;
+    border-radius: 6px;
+    background: #2563eb;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+#pesan {
+    color: #b91c1c;
+    font-size: 14px;
+}
+
+#daftar-tugas {
+    padding: 0;
+    list-style: none;
+}
+
+#daftar-tugas li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+    padding: 12px;
+    background: #f8fafc;
+    border-radius: 6px;
+}
+
+#daftar-tugas li span {
+    flex: 1;
+    overflow-wrap: anywhere;
+}
+
+#daftar-tugas li.selesai span {
+    color: #64748b;
+    text-decoration: line-through;
+}
+
+#daftar-tugas .hapus {
+    padding: 8px 10px;
+    background: #dc2626;
+}
+
+#daftar-tugas .hapus:hover {
+    background: #b91c1c;
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 12px;
+    }
+
+    .container {
+        margin: 16px auto;
+        padding: 18px;
+    }
+
+    .form-input {
+        flex-direction: column;
+    }
+
+    .form-input button {
+        width: 100%;
+    }
+}
+</style>
+</head>
+<body>
+    <main class="container">
+        <h1>To-Do List</h1>
+        <p class="deskripsi">Catat dan kelola tugas harian Anda.</p>
+
+        <form id="form-tugas">
+            <label for="input-tugas">Nama tugas</label>
+
+            <div class="form-input">
+                <input
+                    type="text"
+                    id="input-tugas"
+                    placeholder="Masukkan tugas..."
+                    autocomplete="off"
+                >
+                <button type="submit">Tambah</button>
+            </div>
+        </form>
+
+        <p id="pesan" role="status" aria-live="polite"></p>
+        <ul id="daftar-tugas"></ul>
+    </main>
+<script>
+const form = document.getElementById("form-tugas");
+const input = document.getElementById("input-tugas");
+const daftar = document.getElementById("daftar-tugas");
+const pesan = document.getElementById("pesan");
+
+form.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    const namaTugas = input.value.trim();
+
+    if (namaTugas === "") {
+        pesan.textContent = "Tugas tidak boleh kosong.";
+        input.focus();
+        return;
+    }
+
+    const item = document.createElement("li");
+    const teks = document.createElement("span");
+    const tombolSelesai = document.createElement("button");
+    const tombolHapus = document.createElement("button");
+
+    teks.textContent = namaTugas;
+
+    tombolSelesai.type = "button";
+    tombolSelesai.textContent = "Selesai";
+    tombolSelesai.setAttribute(
+        "aria-label",
+        "Ubah status tugas: " + namaTugas
+    );
+
+    tombolHapus.type = "button";
+    tombolHapus.textContent = "Hapus";
+    tombolHapus.classList.add("hapus");
+    tombolHapus.setAttribute(
+        "aria-label",
+        "Hapus tugas: " + namaTugas
+    );
+
+    tombolSelesai.addEventListener("click", function () {
+        const sudahSelesai = item.classList.toggle("selesai");
+
+        tombolSelesai.textContent =
+            sudahSelesai ? "Batalkan" : "Selesai";
+    });
+
+    tombolHapus.addEventListener("click", function () {
+        item.remove();
+    });
+
+    item.append(teks, tombolSelesai, tombolHapus);
+    daftar.appendChild(item);
+
+    pesan.textContent = "";
+    input.value = "";
+    input.focus();
+});
+</script>
+</body>
+</html>

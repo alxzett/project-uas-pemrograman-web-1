@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio Saya</title>
+
+    <link
+        href="../assets/vendor/bootstrap.min.css"
+        rel="stylesheet"
+    >
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#beranda">Portofolio</a>
+
+            <button
+                class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#menu"
+                aria-controls="menu"
+                aria-expanded="false"
+                aria-label="Buka navigasi"
+            >
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="menu">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#beranda">Beranda</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#tentang">Tentang</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#proyek">Proyek</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#kontak">Kontak</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header id="beranda" class="hero text-center">
+        <div class="container">
+            <h1>Halo, Saya Mahasiswa Informatika</h1>
+            <p>Belajar dan mengembangkan aplikasi berbasis web.</p>
+            <a href="#proyek" class="btn btn-primary">
+                Lihat Proyek
+            </a>
+        </div>
+    </header>
+
+    <section id="tentang" class="container py-5">
+        <h2 class="text-center mb-4">Tentang Saya</h2>
+        <p class="text-center">
+            Saya sedang mempelajari HTML, CSS, JavaScript,
+            dan pengembangan website responsif.
+        </p>
+    </section>
+
+    <section id="proyek" class="bg-light py-5">
+        <div class="container">
+            <h2 class="text-center mb-4">Proyek Saya</h2>
+
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <article class="card h-100">
+                        <div class="card-body">
+                            <h3 class="h5 card-title">Website Profil</h3>
+                            <p class="card-text">
+                                Website sederhana untuk menampilkan
+                                informasi pribadi.
+                            </p>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="col-md-4">
+                    <article class="card h-100">
+                        <div class="card-body">
+                            <h3 class="h5 card-title">To-Do List</h3>
+                            <p class="card-text">
+                                Aplikasi untuk mencatat dan mengelola tugas.
+                            </p>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="col-md-4">
+                    <article class="card h-100">
+                        <div class="card-body">
+                            <h3 class="h5 card-title">Kalkulator</h3>
+                            <p class="card-text">
+                                Aplikasi perhitungan menggunakan JavaScript.
+                            </p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="kontak" class="container py-5 text-center">
+        <h2>Kontak</h2>
+        <p id="pesan-kontak">
+            Silakan hubungi saya untuk berdiskusi tentang proyek web.
+        </p>
+        <button id="tombol-kontak" class="btn btn-outline-primary">
+            Tampilkan Informasi
+        </button>
+    </section>
+
+    <footer class="bg-dark text-white text-center py-3">
+        <p class="mb-0">
+            &copy; 2026 Portofolio Saya
+        </p>
+    </footer>
+
+    <script
+        src="../assets/vendor/bootstrap.bundle.min.js"
+    ></script>
+</body>
+</html>

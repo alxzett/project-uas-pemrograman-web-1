@@ -1,0 +1,37 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;padding:24px;font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+  font-size:15px;line-height:1.6;color:#1e293b;background:#fff}
+img{max-width:100%;height:auto}
+a{color:#2563eb}
+a:hover{color:#1d4ed8}
+h1,h2,h3{line-height:1.25}
+
+body{background:#f1f5f9;display:flex;align-items:center;justify-content:center;min-height:100vh;padding:20px}
+#app{width:min(420px,100%)}
+#app section{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:24px;box-shadow:0 16px 40px -30px rgba(15,23,42,.5)}
+#app h2{margin:0 0 8px;font-size:20px;color:#1e293b}
+#app p{margin:0 0 16px;color:#64748b}
+#app button{padding:10px 18px;border:0;border-radius:8px;background:#2563eb;color:#fff;font-weight:600;cursor:pointer}
+#app button:hover{background:#1d4ed8}
+</style>
+<script src="../../assets/vendor/vue.global.prod.js"></script>
+</head><body><div id="app"></div><script>
+const { createApp, ref } = Vue;
+createApp({
+  setup(){
+    const jumlah = ref(0);
+    return { jumlah };
+  },
+  template: `
+    <section>
+      <h2>Penghitung</h2>
+      <p>Jumlah: {{ jumlah }}</p>
+      <button @click="jumlah++">Tambah</button>
+    </section>
+  `
+}).mount('#app');
+</script></body></html>

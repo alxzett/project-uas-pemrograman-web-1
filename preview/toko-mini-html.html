@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toko Mini</title>
+
+    <link
+        href="../assets/vendor/bootstrap.min.css"
+        rel="stylesheet"
+    >
+</head>
+<body>
+    <nav class="navbar navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">
+                Toko Mini
+            </a>
+            <span class="text-white">
+                Keranjang: <span id="jumlah-keranjang">0</span> barang
+            </span>
+        </div>
+    </nav>
+
+    <header class="hero text-center">
+        <div class="container">
+            <h1>Selamat Datang di Toko Mini</h1>
+            <p>Temukan produk pilihan dengan mudah.</p>
+        </div>
+    </header>
+
+    <main class="container py-5">
+        <section aria-labelledby="judul-produk">
+            <h2 id="judul-produk" class="mb-4">Daftar Produk</h2>
+            <div id="daftar-produk" class="row g-4"></div>
+        </section>
+
+        <section class="keranjang mt-5" aria-labelledby="judul-keranjang">
+            <h2 id="judul-keranjang">Keranjang Belanja</h2>
+
+            <ul id="daftar-keranjang" class="list-group my-3"></ul>
+
+            <p class="total">
+                Total: <span id="total-harga">Rp0</span>
+            </p>
+
+            <p id="pesan" role="status" aria-live="polite"></p>
+            <button id="tombol-kosongkan" class="btn btn-outline-danger">
+                Kosongkan Keranjang
+            </button>
+        </section>
+    </main>
+
+    <footer class="text-center py-3 bg-dark text-white">
+        <p class="mb-0">&copy; 2026 Toko Mini</p>
+    </footer>
+</body>
+</html>

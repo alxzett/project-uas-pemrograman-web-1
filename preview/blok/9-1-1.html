@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Container Queries</title>
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 20px;
+}
+
+.container {
+    container-type: inline-size;
+    max-width: 700px;
+    margin: auto;
+}
+
+.kartu {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 16px;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+}
+
+.kartu img {
+    width: 100%;
+    max-height: 220px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+@container (min-width: 500px) {
+    .kartu {
+        grid-template-columns: 200px 1fr;
+        align-items: center;
+    }
+}
+</style>
+<link rel="stylesheet" href="../../assets/vendor/bootstrap.min.css">
+</head>
+<body>
+    <main class="container">
+        <article class="kartu">
+            <img src="../../assets/img/preview/produk.webp" alt="Produk unggulan">
+            <div class="konten">
+                <h2>Produk Unggulan</h2>
+                <p>
+                    Produk berkualitas dengan desain modern
+                    dan harga yang terjangkau.
+                </p>
+            </div>
+        </article>
+    </main>
+</body>
+</html>

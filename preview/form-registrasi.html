@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Registrasi</title>
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+.form-container {
+    max-width: 440px;
+    margin: 40px auto;
+    padding: 28px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px #00000012;
+}
+
+h1 {
+    font-size: 25px;
+    color: #2563eb;
+}
+
+label {
+    display: block;
+    margin-top: 16px;
+    margin-bottom: 6px;
+}
+
+input {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+}
+
+input:focus {
+    outline: 2px solid #93c5fd;
+    border-color: #2563eb;
+}
+
+button {
+    width: 100%;
+    margin-top: 22px;
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    background: #2563eb;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+#pesan {
+    margin-top: 16px;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 480px) {
+    .form-container {
+        margin: 10px auto;
+        padding: 20px;
+    }
+}
+</style>
+</head>
+<body>
+    <main class="form-container">
+        <h1>Registrasi Pengguna</h1>
+        <p>Isi formulir berikut dengan benar.</p>
+
+        <form id="form-registrasi">
+            <label for="nama">Nama lengkap</label>
+            <input type="text" id="nama" required minlength="3">
+
+            <label for="email">Alamat email</label>
+            <input type="email" id="email" required>
+
+            <label for="password">Kata sandi</label>
+            <input
+                type="password"
+                id="password"
+                required
+                minlength="8"
+            >
+
+            <label for="konfirmasi">Konfirmasi kata sandi</label>
+            <input
+                type="password"
+                id="konfirmasi"
+                required
+                minlength="8"
+            >
+
+            <button type="submit">Daftar</button>
+            <p id="pesan" role="status" aria-live="polite"></p>
+        </form>
+    </main>
+<script>
+const form = document.getElementById("form-registrasi");
+const nama = document.getElementById("nama");
+const email = document.getElementById("email");
+const password = document.getElementById("password");
+const konfirmasi = document.getElementById("konfirmasi");
+const pesan = document.getElementById("pesan");
+
+form.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    if (nama.value.trim().length < 3) {
+        pesan.textContent = "Nama harus terdiri dari minimal 3 karakter.";
+        nama.focus();
+        return;
+    }
+
+    if (!email.validity.valid) {
+        pesan.textContent = "Masukkan alamat email yang valid.";
+        email.focus();
+        return;
+    }
+
+    if (password.value.length < 8) {
+        pesan.textContent = "Kata sandi minimal 8 karakter.";
+        password.focus();
+        return;
+    }
+
+    if (password.value !== konfirmasi.value) {
+        pesan.textContent = "Konfirmasi kata sandi tidak cocok.";
+        konfirmasi.focus();
+        return;
+    }
+
+    pesan.textContent =
+        "Validasi berhasil. Formulir siap diproses lebih lanjut.";
+    form.reset();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do List</title>
+</head>
+<body>
+    <main class="container">
+        <h1>To-Do List</h1>
+        <p class="deskripsi">Catat dan kelola tugas harian Anda.</p>
+
+        <form id="form-tugas">
+            <label for="input-tugas">Nama tugas</label>
+
+            <div class="form-input">
+                <input
+                    type="text"
+                    id="input-tugas"
+                    placeholder="Masukkan tugas..."
+                    autocomplete="off"
+                >
+                <button type="submit">Tambah</button>
+            </div>
+        </form>
+
+        <p id="pesan" role="status" aria-live="polite"></p>
+        <ul id="daftar-tugas"></ul>
+    </main>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><style>
+body{background:#f1f5f9;display:flex;align-items:center;justify-content:center;min-height:100vh;padding:20px}
+.win{width:min(640px,100%);background:#fff;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;
+  box-shadow:0 24px 60px -34px rgba(15,23,42,.55)}
+.tabs{display:flex;align-items:flex-end;gap:2px;padding:10px 10px 0;background:#e2e8f0}
+.tab{display:flex;align-items:center;gap:8px;background:#fff;border-radius:8px 8px 0 0;padding:9px 16px 10px;
+  font-size:12.5px;color:#334155;font-weight:600;max-width:100%}
+.tab .fav{width:13px;height:13px;border-radius:3px;background:linear-gradient(135deg,#2563eb,#14b8a6);flex:none}
+.tab span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid #e2e8f0;background:#f8fafc}
+.bar .lock{width:13px;height:13px;color:#94a3b8}
+.bar .url{font-size:12px;color:#64748b;background:#fff;border:1px solid #e2e8f0;border-radius:999px;padding:5px 12px;flex:1}
+.page{padding:34px 24px;text-align:center;color:#64748b;font-size:13.5px}
+.page strong{display:block;color:#1e293b;font-size:15px;margin-bottom:4px}
+</style></head><body><div class="win">
+  <div class="tabs"><div class="tab"><span class="fav"></span><span>Panduan Dasar HTML untuk Mahasiswa</span></div></div>
+  <div class="bar"><svg class="lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span class="url">localhost/index.html</span></div>
+  <div class="page"><strong>Judul halaman</strong>Teks di atas tampil pada tab browser.</div>
+</div></body></html>

@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toko Mini</title>
+
+    <link
+        href="../assets/vendor/bootstrap.min.css"
+        rel="stylesheet"
+    >
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f8fafc;
+    color: #1e293b;
+}
+
+.hero {
+    padding: 60px 20px;
+    background: #dbeafe;
+}
+
+.hero h1 {
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 700;
+    color: #1d4ed8;
+}
+
+.hero p {
+    margin-top: 12px;
+    color: #475569;
+}
+
+.kartu-produk {
+    height: 100%;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    background: white;
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.kartu-produk:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px #00000012;
+}
+
+.gambar-produk {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    background: #e2e8f0;
+}
+
+.isi-produk {
+    padding: 18px;
+}
+
+.harga-produk {
+    color: #1d4ed8;
+    font-weight: bold;
+}
+
+.keranjang {
+    padding: 24px;
+    border-radius: 10px;
+    background: white;
+    box-shadow: 0 3px 12px #0000000d;
+}
+
+.total {
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+#pesan {
+    margin-top: 12px;
+}
+
+footer {
+    margin-top: 30px;
+}
+
+@media (max-width: 576px) {
+    .hero {
+        padding: 40px 16px;
+    }
+
+    .keranjang {
+        padding: 16px;
+    }
+
+    .gambar-produk {
+        height: 160px;
+    }
+}
+</style>
+</head>
+<body>
+    <nav class="navbar navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">
+                Toko Mini
+            </a>
+            <span class="text-white">
+                Keranjang: <span id="jumlah-keranjang">0</span> barang
+            </span>
+        </div>
+    </nav>
+
+    <header class="hero text-center">
+        <div class="container">
+            <h1>Selamat Datang di Toko Mini</h1>
+            <p>Temukan produk pilihan dengan mudah.</p>
+        </div>
+    </header>
+
+    <main class="container py-5">
+        <section aria-labelledby="judul-produk">
+            <h2 id="judul-produk" class="mb-4">Daftar Produk</h2>
+            <div id="daftar-produk" class="row g-4"></div>
+        </section>
+
+        <section class="keranjang mt-5" aria-labelledby="judul-keranjang">
+            <h2 id="judul-keranjang">Keranjang Belanja</h2>
+
+            <ul id="daftar-keranjang" class="list-group my-3"></ul>
+
+            <p class="total">
+                Total: <span id="total-harga">Rp0</span>
+            </p>
+
+            <p id="pesan" role="status" aria-live="polite"></p>
+            <button id="tombol-kosongkan" class="btn btn-outline-danger">
+                Kosongkan Keranjang
+            </button>
+        </section>
+    </main>
+
+    <footer class="text-center py-3 bg-dark text-white">
+        <p class="mb-0">&copy; 2026 Toko Mini</p>
+    </footer>
+<script>
+const produk = [
+    {
+        id: 1,
+        nama: "Kaos Polos",
+        harga: 75000,
+        deskripsi: "Kaos nyaman untuk penggunaan sehari-hari.",
+        gambar: "https://placehold.co/400x250/e2e8f0/1e293b?text=Kaos"
+    },
+    {
+        id: 2,
+        nama: "Tas Ransel",
+        harga: 150000,
+        deskripsi: "Tas untuk kuliah dan kegiatan harian.",
+        gambar: "https://placehold.co/400x250/dbeafe/1e293b?text=Tas"
+    },
+    {
+        id: 3,
+        nama: "Botol Minum",
+        harga: 45000,
+        deskripsi: "Botol minum praktis untuk dibawa bepergian.",
+        gambar: "https://placehold.co/400x250/dcfce7/1e293b?text=Botol"
+    }
+];
+
+const keranjang = [];
+
+const daftarProduk = document.getElementById("daftar-produk");
+const daftarKeranjang = document.getElementById("daftar-keranjang");
+const jumlahKeranjang = document.getElementById("jumlah-keranjang");
+const totalHarga = document.getElementById("total-harga");
+const pesan = document.getElementById("pesan");
+const tombolKosongkan = document.getElementById("tombol-kosongkan");
+
+const formatRupiah = (angka) => {
+    return new Intl.NumberFormat("id-ID", {
+        style: "currency",
+        currency: "IDR",
+        maximumFractionDigits: 0
+    }).format(angka);
+};
+
+function tampilkanProduk() {
+    daftarProduk.replaceChildren();
+
+    produk.forEach((item) => {
+        const kolom = document.createElement("div");
+        kolom.className = "col-12 col-md-6 col-lg-4";
+
+        const kartu = document.createElement("article");
+        kartu.className = "kartu-produk";
+
+        const gambar = document.createElement("img");
+        gambar.className = "gambar-produk";
+        gambar.src = item.gambar;
+        gambar.alt = item.nama;
+        gambar.loading = "lazy";
+
+        const isi = document.createElement("div");
+        isi.className = "isi-produk";
+
+        const nama = document.createElement("h3");
+        nama.className = "h5";
+        nama.textContent = item.nama;
+
+        const deskripsi = document.createElement("p");
+        deskripsi.textContent = item.deskripsi;
+
+        const harga = document.createElement("p");
+        harga.className = "harga-produk";
+        harga.textContent = formatRupiah(item.harga);
+
+        const tombol = document.createElement("button");
+        tombol.className = "btn btn-primary w-100";
+        tombol.textContent = "Tambah ke Keranjang";
+
+        tombol.addEventListener("click", () => {
+            tambahKeKeranjang(item.id);
+        });
+
+        isi.append(nama, deskripsi, harga, tombol);
+        kartu.append(gambar, isi);
+        kolom.appendChild(kartu);
+        daftarProduk.appendChild(kolom);
+    });
+}
+
+function tambahKeKeranjang(id) {
+    const item = produk.find((produkItem) => produkItem.id === id);
+
+    if (!item) {
+        return;
+    }
+
+    keranjang.push(item);
+    pesan.textContent = item.nama + " ditambahkan ke keranjang.";
+
+    tampilkanKeranjang();
+}
+
+function hapusDariKeranjang(indeks) {
+    keranjang.splice(indeks, 1);
+    pesan.textContent = "Produk dihapus dari keranjang.";
+
+    tampilkanKeranjang();
+}
+
+function tampilkanKeranjang() {
+    daftarKeranjang.replaceChildren();
+
+    let total = 0;
+
+    keranjang.forEach((item, indeks) => {
+        total += item.harga;
+
+        const baris = document.createElement("li");
+        baris.className =
+            "list-group-item d-flex justify-content-between align-items-center gap-3";
+
+        const informasi = document.createElement("span");
+        informasi.textContent =
+            item.nama + " — " + formatRupiah(item.harga);
+
+        const tombolHapus = document.createElement("button");
+        tombolHapus.className = "btn btn-sm btn-outline-danger";
+        tombolHapus.textContent = "Hapus";
+        tombolHapus.setAttribute(
+            "aria-label",
+            "Hapus " + item.nama + " dari keranjang"
+        );
+
+        tombolHapus.addEventListener("click", () => {
+            hapusDariKeranjang(indeks);
+        });
+
+        baris.append(informasi, tombolHapus);
+        daftarKeranjang.appendChild(baris);
+    });
+
+    if (keranjang.length === 0) {
+        const kosong = document.createElement("li");
+        kosong.className = "list-group-item";
+        kosong.textContent = "Keranjang masih kosong.";
+
+        daftarKeranjang.appendChild(kosong);
+    }
+
+    jumlahKeranjang.textContent = keranjang.length;
+    totalHarga.textContent = formatRupiah(total);
+}
+
+tombolKosongkan.addEventListener("click", () => {
+    keranjang.length = 0;
+    pesan.textContent = "Keranjang berhasil dikosongkan.";
+
+    tampilkanKeranjang();
+});
+
+tampilkanProduk();
+tampilkanKeranjang();
+</script>
+</body>
+</html>
